@@ -1,0 +1,8 @@
+{
+  "name": "AI Commute Intelligence",
+  "description": "An intelligent commute assistant that transforms passive traffic data into actionable strategic decisions using AI-powered route analysis.",
+  "majorCapabilities": [],
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

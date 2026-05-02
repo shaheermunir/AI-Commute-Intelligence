@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user profile, storing basic info and preferences",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "timestamp" },
+        "updatedAt": { "type": "string", "format": "timestamp" }
+      },
+      "required": ["email", "createdAt", "updatedAt"]
+    },
+    "CommuteRoute": {
+      "title": "CommuteRoute",
+      "description": "User's configured commute route",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "startLocation": { "type": "string" },
+        "destinationLocation": { "type": "string" },
+        "startCoords": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "destCoords": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "departureTime": { "type": "string", "description": "HH:MM format 24h" },
+        "daysOfWeek": { "type": "array", "items": { "type": "number" } },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "timestamp" },
+        "updatedAt": { "type": "string", "format": "timestamp" }
+      },
+      "required": ["userId", "label", "startLocation", "destinationLocation", "startCoords", "destCoords", "departureTime", "daysOfWeek", "isActive", "createdAt", "updatedAt"]
+    },
+    "CommuteAlert": {
+      "title": "CommuteAlert",
+      "description": "Proactive alerts about commute conditions",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "routeId": { "type": "string" },
+        "status": { "type": "string", "enum": ["clear", "moderate", "jammed", "blocked"] },
+        "delayMinutes": { "type": "number" },
+        "confidence": { "type": "number" },
+        "recommendedAction": { "type": "string" },
+        "idealDepartureWindow": { "type": "string" },
+        "reason": { "type": "string" },
+        "detailedExplanation": { "type": "string" },
+        "incidents": { "type": "array" },
+        "alternatives": { "type": "array" },
+        "createdAt": { "type": "string", "format": "timestamp" }
+      },
+      "required": ["userId", "routeId", "status", "delayMinutes", "confidence", "recommendedAction", "idealDepartureWindow", "reason", "detailedExplanation", "incidents", "alternatives", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Store user profiles"
+    },
+    "/routes/{routeId}": {
+      "schema": { "$ref": "#/entities/CommuteRoute" },
+      "description": "Store defined commute routes"
+    },
+    "/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/CommuteAlert" },
+      "description": "Store generated commute alerts"
+    }
+  }
+}

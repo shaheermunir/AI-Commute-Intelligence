@@ -1,0 +1,107 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasOnly(['email', 'createdAt', 'updatedAt']) &&
+             data.email == request.auth.token.email &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && request.auth.uid == userId;
+      allow create: if isSignedIn() && 
+                    incoming().keys().hasAll(['email', 'createdAt', 'updatedAt']) && 
+                    incoming().keys().size() == 3 &&
+                    isValidUser(incoming()) && 
+                    incoming().createdAt == request.time && 
+                    incoming().updatedAt == request.time;
+      allow update: if isSignedIn() && 
+                    request.auth.uid == userId && 
+                    isValidUser(incoming()) && 
+                    incoming().diff(existing()).affectedKeys().hasOnly(['updatedAt']) &&
+                    incoming().updatedAt == request.time &&
+                    incoming().createdAt == existing().createdAt &&
+                    incoming().email == existing().email;
+    }
+
+    function isValidRoute(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.label is string && data.label.size() <= 100 &&
+             data.startLocation is string && data.startLocation.size() <= 200 &&
+             data.destinationLocation is string && data.destinationLocation.size() <= 200 &&
+             data.startCoords is map && data.startCoords.lat is number && data.startCoords.lng is number &&
+             data.destCoords is map && data.destCoords.lat is number && data.destCoords.lng is number &&
+             data.departureTime is string && data.departureTime.size() <= 10 &&
+             data.daysOfWeek is list && data.daysOfWeek.size() <= 7 &&
+             data.isActive is bool &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp;
+    }
+
+    match /routes/{routeId} {
+      allow get, list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && 
+                    incoming().keys().hasAll(['userId', 'label', 'startLocation', 'destinationLocation', 'startCoords', 'destCoords', 'departureTime', 'daysOfWeek', 'isActive', 'createdAt', 'updatedAt']) &&
+                    incoming().keys().size() == 11 &&
+                    isValidRoute(incoming()) &&
+                    incoming().createdAt == request.time &&
+                    incoming().updatedAt == request.time;
+      allow update: if isSignedIn() && 
+                    existing().userId == request.auth.uid &&
+                    isValidRoute(incoming()) &&
+                    incoming().diff(existing()).affectedKeys().hasOnly(['label', 'startLocation', 'destinationLocation', 'startCoords', 'destCoords', 'departureTime', 'daysOfWeek', 'isActive', 'updatedAt']) &&
+                    incoming().userId == existing().userId &&
+                    incoming().createdAt == existing().createdAt &&
+                    incoming().updatedAt == request.time;
+    }
+
+    function isValidAlert(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.routeId is string && data.routeId.size() <= 128 &&
+             data.status is string && data.status in ['clear', 'moderate', 'jammed', 'blocked'] &&
+             data.delayMinutes is number &&
+             data.confidence is number &&
+             data.recommendedAction is string && data.recommendedAction.size() <= 2000 &&
+             data.idealDepartureWindow is string && data.idealDepartureWindow.size() <= 100 &&
+             data.reason is string && data.reason.size() <= 2000 &&
+             data.detailedExplanation is string && data.detailedExplanation.size() <= 5000 &&
+             data.incidents is list &&
+             data.alternatives is list &&
+             data.createdAt is timestamp;
+    }
+
+    match /alerts/{alertId} {
+      allow get, list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      // Alerts are created by backend schedule, but we'll allow create by user for simulation if needed, or we just restrict to backend admin.
+      // Since backend admin bypasses rules, we can restrict create/update to false for users,
+      // but if we are simulating from client, we might need write. Let's allow client to write for demo.
+      allow create: if isSignedIn() && 
+                    incoming().keys().hasAll(['userId', 'routeId', 'status', 'delayMinutes', 'confidence', 'recommendedAction', 'idealDepartureWindow', 'reason', 'detailedExplanation', 'incidents', 'alternatives', 'createdAt']) &&
+                    incoming().keys().size() == 12 &&
+                    isValidAlert(incoming()) &&
+                    incoming().createdAt == request.time &&
+                    exists(/databases/$(database)/documents/routes/$(incoming().routeId)) &&
+                    get(/databases/$(database)/documents/routes/$(incoming().routeId)).data.userId == request.auth.uid;
+      allow update: if false; // immutable alerts
+    }
+  }
+}
