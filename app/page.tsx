@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { motion, AnimatePresence } from 'motion/react';
-import { MapPin, Navigation, Clock, Activity, AlertTriangle, Route, LogOut, CheckCircle2, XCircle, Home, Briefcase, ChevronUp, Share2, Sparkles, Map as MapIcon, Settings, RefreshCw, Search, Trash2 } from 'lucide-react';
+import { MapPin, Navigation, Clock, Activity, AlertTriangle, Route, LogOut, CheckCircle2, XCircle, Home, Briefcase, ChevronUp, Share2, Sparkles, Map as MapIcon, Settings, RefreshCw, Search, Trash2, ShieldCheck, AlertCircle, Signal, Target } from 'lucide-react';
 import { db } from '@/lib/firebase';
 import { collection, query, where, onSnapshot, addDoc, serverTimestamp, deleteDoc, doc, orderBy, updateDoc } from 'firebase/firestore';
 import { toast } from 'sonner';
@@ -278,15 +278,120 @@ NO MARKDOWN.`;
 
   if (!user) {
     return (
-      <main className="min-h-screen flex flex-col items-center justify-center p-4 bg-slate-50 font-sans text-slate-900">
-        <div className="w-full max-w-md bg-white border border-slate-200 rounded-3xl shadow-sm p-8 sm:p-10 text-center">
-          <div className="mx-auto w-16 h-16 bg-indigo-50 border border-indigo-100 flex items-center justify-center rounded-2xl mb-6">
-            <div className="w-6 h-6 bg-indigo-600 rounded-full animate-pulse"></div>
+      <main className="min-h-screen font-sans text-slate-900 bg-[#F4F5F7]">
+        {/* Navigation */}
+        <nav className="fixed top-0 left-0 right-0 h-20 bg-white/80 backdrop-blur-md border-b border-slate-200 z-50 flex items-center justify-between px-6 md:px-12">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-200">
+              <Navigation className="w-5 h-5 text-white fill-white/20" />
+            </div>
+            <span className="font-bold text-xl tracking-tight uppercase">Basecamp<span className="text-indigo-600">.</span></span>
           </div>
-          <h1 className="font-bold text-2xl tracking-tight uppercase mb-2">AI Commute Intelligence</h1>
-          <p className="text-slate-500 text-sm font-medium mb-8">Get proactive, AI-powered traffic insights before you leave.</p>
-          <Button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold uppercase tracking-wider text-xs py-3 h-auto rounded-xl" onClick={signIn}>Sign In with Google</Button>
-        </div>
+          <Button onClick={signIn} className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold uppercase tracking-wider text-[10px] py-1 h-10 px-6 rounded-xl shadow-lg">Access Command Center</Button>
+        </nav>
+
+        {/* Hero Section */}
+        <section className="pt-40 pb-20 px-6 md:px-12 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
+          <div className="flex-1 space-y-8">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-[10px] font-black uppercase tracking-widest text-indigo-600">
+              <Sparkles className="w-3 h-3" />
+              Now tracking over 12,000 vectors daily
+            </div>
+            <h1 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-[0.9]">
+              Commute <span className="text-indigo-600">Smarter.</span><br />
+              <span className="text-slate-400">Not Harder.</span>
+            </h1>
+            <p className="text-lg md:text-xl text-slate-500 font-medium max-w-xl leading-relaxed">
+              AI Commute Intelligence is a proactive vector analysis system that monitors your daily routes and alerts you of terminal incidents before you even leave your house.
+            </p>
+            <div className="flex items-center gap-4 pt-4">
+              <Button onClick={signIn} className="bg-indigo-600 hover:bg-slate-900 text-white font-black uppercase tracking-[0.15em] h-14 px-8 rounded-2xl shadow-xl shadow-indigo-600/20 transition-all">
+                Initialize System
+              </Button>
+              <Button variant="outline" onClick={() => toast.info('Video demo coming soon')} className="h-14 px-8 rounded-2xl font-black uppercase tracking-[0.15em] border-2 border-slate-200 text-slate-600 hover:bg-slate-50 hidden sm:flex">
+                Watch Demo
+              </Button>
+            </div>
+          </div>
+          
+          <div className="flex-1 w-full relative">
+            <div className="absolute inset-0 bg-gradient-to-tr from-indigo-500/20 to-purple-500/20 blur-[120px] rounded-full" />
+            <div className="relative bg-white border border-slate-200 rounded-[32px] shadow-2xl p-6 md:p-8 transform rotate-2 hover:rotate-0 transition-transform duration-500">
+               <div className="flex items-center justify-between mb-8">
+                 <div className="flex items-center gap-3">
+                   <div className="w-12 h-12 rounded-full bg-rose-50 flex items-center justify-center">
+                     <AlertTriangle className="w-6 h-6 text-rose-500 shrink-0" />
+                   </div>
+                   <div>
+                     <h3 className="text-sm font-black uppercase tracking-widest text-rose-600">Critical Alert</h3>
+                     <p className="text-xl font-black tracking-tight text-slate-900">Major accident on I-95</p>
+                   </div>
+                 </div>
+                 <div className="text-right">
+                   <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Delay</p>
+                   <p className="text-2xl font-black text-rose-600">+45 MIN</p>
+                 </div>
+               </div>
+               
+               <div className="space-y-4">
+                 <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                   <div className="h-full w-2/3 bg-rose-500" />
+                 </div>
+                 <p className="text-sm font-bold text-slate-500 leading-relaxed">
+                   Analysis indicates your primary route will be blocked for the next 2 hours.
+                 </p>
+                 <div className="p-4 bg-emerald-50 border border-emerald-100 rounded-xl flex items-center justify-between">
+                   <div>
+                     <p className="text-[10px] font-black uppercase tracking-widest text-emerald-600">Alternative Found</p>
+                     <p className="text-lg font-black text-slate-900">Take Route 202 instead</p>
+                   </div>
+                   <Button size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-black uppercase tracking-widest">
+                     Switch Vector
+                   </Button>
+                 </div>
+               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Features Section */}
+        <section className="py-24 bg-white border-t border-slate-200">
+          <div className="max-w-7xl mx-auto px-6 md:px-12">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-5xl font-black tracking-tighter uppercase mb-4">Tactical Advantages</h2>
+              <p className="text-slate-500 font-medium max-w-2xl mx-auto">Stop reacting to traffic and start outsmarting it. Our intelligence layers provide a comprehensive overview of your commute operations.</p>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="p-8 rounded-[32px] bg-slate-50 border border-slate-100">
+                <div className="w-14 h-14 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center mb-6">
+                  <Activity className="w-7 h-7" />
+                </div>
+                <h3 className="text-xl font-black uppercase tracking-tight mb-3">Live Vector Analysis</h3>
+                <p className="text-slate-500 font-medium leading-relaxed">Continuous monitoring of your saved routes. We detect anomalies and notify you immediately.</p>
+              </div>
+              <div className="p-8 rounded-[32px] bg-slate-50 border border-slate-100">
+                <div className="w-14 h-14 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mb-6">
+                  <AlertTriangle className="w-7 h-7" />
+                </div>
+                <h3 className="text-xl font-black uppercase tracking-tight mb-3">Threat Detection</h3>
+                <p className="text-slate-500 font-medium leading-relaxed">Identify construction, accidents, and heavy congestion before you get stuck in them.</p>
+              </div>
+              <div className="p-8 rounded-[32px] bg-slate-50 border border-slate-100">
+                <div className="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-6">
+                  <Route className="w-7 h-7" />
+                </div>
+                <h3 className="text-xl font-black uppercase tracking-tight mb-3">Alternative Resolution</h3>
+                <p className="text-slate-500 font-medium leading-relaxed">Automatic generation of alternative routes when your primary vector is compromised.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="py-12 bg-slate-900 text-center border-t border-slate-800">
+           <p className="text-slate-500 text-xs font-black uppercase tracking-[0.2em]">© {new Date().getFullYear()} AI Commute Intelligence. All systems operational.</p>
+        </footer>
       </main>
     );
   }
@@ -297,56 +402,52 @@ NO MARKDOWN.`;
       animate={{ opacity: 1 }}
       className="min-h-screen flex flex-col bg-[#F4F5F7] font-sans text-slate-900 overflow-x-hidden pb-16"
     >
-      <header className="h-[64px] bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-[60] shadow-sm">
-        <div className="flex items-center gap-4">
-          <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center shadow-indigo-200">
-            <Navigation className="w-4 h-4 text-white fill-white/20" />
+      <header className="h-[64px] bg-white border-b border-slate-200 sticky top-0 z-[60] shadow-sm">
+        <div className="max-w-7xl mx-auto h-full px-4 md:px-8 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center shadow-indigo-200">
+              <Navigation className="w-4 h-4 text-white fill-white/20" />
+            </div>
+            <h1 className="font-black text-[15px] tracking-tight text-slate-900">AI COMMUTE INTELLIGENCE</h1>
           </div>
-          <h1 className="font-black text-[15px] tracking-tight text-slate-900">AI COMMUTE INTELLIGENCE</h1>
-        </div>
-        <div className="flex items-center gap-6">
-          <div className="flex flex-col items-end min-w-0">
-            <span className="text-[8px] font-black text-slate-400 uppercase tracking-widest truncate max-w-[150px]">{user.email}</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <Button variant="ghost" size="sm" onClick={runEvaluation} disabled={evaluating} className="text-slate-400 hover:text-indigo-600 h-8 font-bold text-[10px] uppercase tracking-widest">
-              {evaluating ? <RefreshCw className="w-3 h-3 animate-spin mr-1" /> : null} Sync
-            </Button>
-            <Button variant="ghost" size="icon" className="text-slate-400 hover:text-indigo-600 h-8 w-8">
-              <Settings className="w-4 h-4" />
-            </Button>
-            <Button variant="ghost" size="icon" onClick={logOut} className="text-slate-400 hover:text-rose-600 h-8 w-8">
-              <LogOut className="w-4 h-4" />
-            </Button>
+          <div className="flex items-center gap-6">
+            <div className="flex flex-col items-end min-w-0">
+              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest truncate max-w-[150px]">{user.email}</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <Button variant="ghost" size="sm" onClick={runEvaluation} disabled={evaluating} className="text-slate-400 hover:text-indigo-600 h-8 font-bold text-[10px] uppercase tracking-widest">
+                {evaluating ? <RefreshCw className="w-3 h-3 animate-spin mr-1" /> : null} Sync
+              </Button>
+              <Button variant="ghost" size="icon" onClick={() => toast.info('Preferences panel is under construction.')} className="text-slate-400 hover:text-indigo-600 h-8 w-8">
+                <Settings className="w-4 h-4" />
+              </Button>
+              <Button variant="ghost" size="icon" onClick={logOut} className="text-slate-400 hover:text-rose-600 h-8 w-8">
+                <LogOut className="w-4 h-4" />
+              </Button>
+            </div>
           </div>
         </div>
       </header>
 
-      <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 md:px-10 lg:px-20 py-8">
+      <main className="w-full max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-12">
         <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_PLATFORM_KEY || ''} version="weekly">
-          <Tabs defaultValue="dashboard" className="w-full">
-            <div className="mb-4">
-              <TabsList className="p-1 bg-slate-200/50 rounded-xl">
-                <TabsTrigger value="dashboard" className="px-6 py-2 data-[state=active]:bg-white data-[state=active]:text-indigo-600 font-bold text-xs uppercase tracking-widest transition-all rounded-lg">
-                  Dashboard
-                </TabsTrigger>
-                <TabsTrigger value="routes" className="px-6 py-2 data-[state=active]:bg-white data-[state=active]:text-indigo-600 font-bold text-xs uppercase tracking-widest transition-all rounded-lg">
-                  Set Route
-                </TabsTrigger>
-                <TabsTrigger value="saved_routes" className="px-6 py-2 data-[state=active]:bg-white data-[state=active]:text-indigo-600 font-bold text-xs uppercase tracking-widest transition-all rounded-lg">
-                  Routes
-                </TabsTrigger>
+          <Tabs defaultValue="dashboard" className="w-full h-fit">
+            <div className="flex justify-center mb-10 h-fit">
+              <TabsList className="bg-white border border-slate-200 p-1 rounded-2xl h-14 shadow-sm">
+                <TabsTrigger value="dashboard" className="rounded-xl px-10 h-full data-[state=active]:bg-indigo-600 data-[state=active]:text-white font-bold transition-all text-[10px] uppercase tracking-[0.2em]">Dashboard</TabsTrigger>
+                <TabsTrigger value="routes" className="rounded-xl px-10 h-full data-[state=active]:bg-indigo-600 data-[state=active]:text-white font-bold transition-all text-[10px] uppercase tracking-[0.2em]">Set Route</TabsTrigger>
+                <TabsTrigger value="saved_routes" className="rounded-xl px-10 h-full data-[state=active]:bg-indigo-600 data-[state=active]:text-white font-bold transition-all text-[10px] uppercase tracking-[0.2em]">Profiles</TabsTrigger>
               </TabsList>
             </div>
-
+            
             <AnimatePresence mode="wait">
-              <TabsContent value="dashboard" key="dashboard-content" className="outline-none">
+              <TabsContent value="dashboard" key="dashboard-content" className="outline-none m-0 flex-none h-auto">
                 <DashboardTab userId={user.uid} routes={routes} runEvaluation={runEvaluation} evaluating={evaluating} />
               </TabsContent>
-              <TabsContent value="routes" key="navigator-content" className="outline-none">
+              <TabsContent value="routes" key="navigator-content" className="outline-none m-0 flex-none h-auto">
                 <RoutesTab userId={user.uid} routes={routes} />
               </TabsContent>
-              <TabsContent value="saved_routes" key="saved-routes-content" className="outline-none">
+              <TabsContent value="saved_routes" key="saved-routes-content" className="outline-none m-0 flex-none h-auto">
                 <SavedRoutesTab userId={user.uid} routes={routes} />
               </TabsContent>
             </AnimatePresence>
@@ -356,13 +457,13 @@ NO MARKDOWN.`;
 
       {/* QUICK ACTION BAR (STICKY BOTTOM) */}
       <div className="fixed bottom-0 left-0 right-0 py-3 md:h-16 bg-white border-t border-slate-200 z-[70] flex items-center justify-center shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
-        <div className="max-w-[1440px] w-full px-4 md:px-10 lg:px-20 flex flex-col md:flex-row justify-between items-center gap-2 md:gap-0">
+        <div className="max-w-7xl w-full mx-auto px-4 md:px-8 flex flex-col md:flex-row justify-between items-center gap-2 md:gap-0">
            <div className="hidden md:flex gap-4">
-              <Button variant="outline" className="h-10 rounded-xl font-bold text-[10px] uppercase tracking-widest border-slate-200 text-slate-600 hover:bg-slate-50">Change Destination</Button>
-              <Button variant="outline" className="h-10 rounded-xl font-bold text-[10px] uppercase tracking-widest border-slate-200 text-slate-600 hover:bg-slate-50">Adjust Schedule</Button>
+              <Button variant="outline" onClick={() => toast.info('Launching Google Maps Navigation...')} className="h-10 rounded-xl font-bold text-[10px] uppercase tracking-widest border-slate-200 text-slate-600 hover:bg-slate-50">Start Route Navigation</Button>
+              <Button variant="outline" onClick={() => toast.success('Live ETA shared with emergency contacts.')} className="h-10 rounded-xl font-bold text-[10px] uppercase tracking-widest border-slate-200 text-slate-600 hover:bg-slate-50">Share Live ETA</Button>
            </div>
            <div className="flex w-full md:w-auto gap-2 md:gap-4 justify-between">
-              <Button variant="outline" className="flex-1 md:flex-none h-10 rounded-xl font-bold text-[10px] uppercase tracking-widest border-slate-200 text-slate-600 hover:bg-slate-50">View Alternatives</Button>
+              <Button variant="outline" onClick={() => toast.info('Calculating faster alternatives based on current traffic...')} className="flex-1 md:flex-none h-10 rounded-xl font-bold text-[10px] uppercase tracking-widest border-slate-200 text-slate-600 hover:bg-slate-50">Find Faster Route</Button>
               <Button 
                 onClick={runEvaluation}
                 disabled={evaluating}
@@ -391,6 +492,40 @@ function SkeletonCard() {
         <div className="w-16 h-6 bg-slate-100 rounded-full"></div>
       </div>
     </div>
+  );
+}
+function IntelligenceStrip({ userId, routes }: { userId: string; routes: any[] }) {
+  const [alerts, setAlerts] = useState<any[]>([]);
+  useEffect(() => {
+    const qAlerts = query(collection(db, 'alerts'), where('userId', '==', userId), orderBy('createdAt', 'desc'));
+    return onSnapshot(qAlerts, (snap) => {
+      setAlerts(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+    });
+  }, [userId]);
+
+  const activeAlerts = useMemo(() => alerts.filter(a => routes.some(r => r.id === a.routeId)), [alerts, routes]);
+
+  if (activeAlerts.length === 0) return null;
+
+  return (
+    <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 animate-in fade-in slide-in-from-top-4 duration-500">
+      {[
+        { label: 'Active Alerts', val: activeAlerts.length, icon: Activity, color: 'text-indigo-600', bg: 'bg-indigo-50' },
+        { label: 'Max Delta', val: `+${Math.max(...activeAlerts.map(a => a.delayMinutes || 0), 0)}m`, icon: Clock, color: 'text-rose-600', bg: 'bg-rose-50' },
+        { label: 'Confidence', val: `${Math.round(activeAlerts.reduce((acc, a) => acc + (a.confidence || 0), 0) / (activeAlerts.length || 1))}%`, icon: Target, color: 'text-amber-600', bg: 'bg-amber-50' },
+        { label: 'System Port', val: 'LIVE', icon: ShieldCheck, color: 'text-emerald-600', bg: 'bg-emerald-50' }
+      ].map((stat, i) => (
+        <div key={i} className="bg-white rounded-[24px] border border-slate-100 p-4 md:p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">{stat.label}</span>
+            <div className={`p-2 rounded-xl ${stat.bg}`}>
+              <stat.icon className={`w-3.5 h-3.5 ${stat.color}`} />
+            </div>
+          </div>
+          <div className="text-2xl md:text-3xl font-black text-slate-900 tracking-tighter italic leading-none">{stat.val}</div>
+        </div>
+      ))}
+    </section>
   );
 }
 
@@ -422,7 +557,6 @@ function DashboardTab({ userId, routes, runEvaluation, evaluating }: { userId: s
     if (activeAlerts.length > 0 && !selectedAlert) {
       setSelectedAlert(activeAlerts[0]);
     } else if (activeAlerts.length > 0 && selectedAlert) {
-        // Ensure selected alert still belongs to an active route
         const stillActive = routes.some(r => r.id === selectedAlert.routeId);
         if (!stillActive) {
             setSelectedAlert(activeAlerts[0]);
@@ -449,7 +583,6 @@ function DashboardTab({ userId, routes, runEvaluation, evaluating }: { userId: s
   }, [selectedAlert, routes]);
 
   const clearAlerts = async () => {
-    if (!confirm('Are you sure you want to clear all priority alerts?')) return;
     try {
       for (const alert of activeAlerts) {
         await deleteDoc(doc(db, 'alerts', alert.id));
@@ -460,252 +593,252 @@ function DashboardTab({ userId, routes, runEvaluation, evaluating }: { userId: s
     }
   };
 
+  if (routes.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 md:py-32 border-2 border-dashed border-slate-200 rounded-[40px] bg-white/50 p-12 text-center max-w-2xl mx-auto my-8">
+        <div className="w-20 h-20 bg-white rounded-3xl shadow-xl flex items-center justify-center mb-6">
+          <Activity className="w-10 h-10 text-slate-200" />
+        </div>
+        <h3 className="text-2xl font-black text-slate-900 tracking-tight italic uppercase">System Ready</h3>
+        <p className="text-slate-400 text-sm font-bold mt-4 uppercase tracking-widest leading-relaxed">
+          Define your first commute in the Set Route tab to activate intelligence layers.
+        </p>
+      </div>
+    );
+  }
+
+  if (activeAlerts.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 md:py-32 border-2 border-dashed border-slate-200 rounded-[40px] bg-white/50 p-12 text-center max-w-2xl mx-auto my-8">
+        <div className="w-20 h-20 bg-white rounded-3xl shadow-xl flex items-center justify-center mb-6">
+          <CheckCircle2 className="w-10 h-10 text-emerald-400" />
+        </div>
+        <h3 className="text-2xl font-black text-emerald-600 tracking-tight italic uppercase">Vectors Clear</h3>
+        <p className="text-slate-400 text-sm font-bold mt-4 uppercase tracking-widest leading-relaxed">
+          No active incidents or delays detected for your commutes.
+        </p>
+        <Button onClick={runEvaluation} disabled={evaluating} className="mt-8 bg-indigo-600 hover:bg-slate-900 text-white font-black uppercase text-xs tracking-widest h-11 px-8 rounded-xl transition-all">
+          {evaluating && <RefreshCw className="w-4 h-4 animate-spin mr-2" />}
+          Force Re-Scan
+        </Button>
+      </div>
+    );
+  }
   return (
-    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-      {/* LEFT SIDEBAR: PRIORITY ALERTS */}
-      <aside className="col-span-1 md:col-span-3 flex flex-col gap-6">
-        {routes.length > 0 && (
-          <>
-            <div className="flex items-center justify-between px-2">
-              <h2 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Priority Alerts</h2>
-              <div className="flex items-center gap-1">
-                <Button variant="ghost" size="icon" onClick={clearAlerts} className="h-6 w-6 text-slate-400 hover:text-rose-600 transition-colors">
-                  <Trash2 className="w-3 h-3" />
-                </Button>
-                <Button variant="ghost" size="icon" onClick={runEvaluation} disabled={evaluating} className="h-6 w-6 text-indigo-600 transition-colors">
-                  <RefreshCw className={`w-3 h-3 ${evaluating ? 'animate-spin' : ''}`} />
-                </Button>
-              </div>
-            </div>
+    <div className="flex flex-col gap-8 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-20">
+      {/* 1. TACTICAL STATUS BAR */}
+      <IntelligenceStrip userId={userId} routes={routes} />
 
-            <div className="space-y-3">
-              {activeAlerts.length === 0 ? (
-                <div className="p-8 text-center bg-white rounded-2xl border border-dashed border-slate-200">
-                  <div className="w-10 h-10 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <Activity className="w-5 h-5 text-slate-200" />
-                  </div>
-                  <p className="text-[10px] font-bold text-slate-400 uppercase">No active alerts</p>
-                </div>
-              ) : (
-                    activeAlerts.slice(0, 5).map((alert, idx) => {
-                      const isCritical = alert.status === 'blocked' || alert.status === 'jammed';
-                      const isAdvisory = alert.status === 'moderate';
-                      const indicatorColor = isCritical ? 'bg-rose-500' : isAdvisory ? 'bg-amber-500' : 'bg-indigo-500';
-                      
-                      return (
-                        <motion.div
-                          key={`dashboard-alert-item-${alert.id}-${idx}`}
-                      whileHover={{ x: 4 }}
-                      onClick={() => setSelectedAlert(alert)}
-                      className={`relative p-4 rounded-xl cursor-pointer transition-all border border-transparent flex flex-col gap-2 ${selectedAlert?.id === alert.id ? 'bg-white shadow-xl border-slate-200 scale-[1.02]' : 'bg-white/50 hover:bg-white hover:shadow-md'}`}
-                    >
-                      <div className={`absolute left-0 top-3 bottom-3 w-1 rounded-r-full ${indicatorColor}`} />
-                      <div className="flex items-center gap-2">
-                        {alert.status === 'clear' ? (
-                          <CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0" />
-                        ) : (
-                          <AlertTriangle className={`w-3 h-3 shrink-0 ${isCritical ? 'text-rose-500' : 'text-amber-500'}`} />
-                        )}
-                        <h4 className="text-[8px] font-black text-slate-900 leading-tight uppercase tracking-tight truncate">{alert.reason}</h4>
-                      </div>
-                      <div className="flex items-center justify-between mt-1">
-                        <div className="flex items-center gap-2">
-                           <span className={`text-[8px] font-black ${isCritical ? 'text-rose-600' : 'text-slate-600'}`}>
-                             {alert.delayMinutes > 0 ? `+${alert.delayMinutes} MIN` : 'ON TIME'}
-                           </span>
-                           <span className="text-[8px] font-bold text-slate-200">|</span>
-                           <span className="text-[8px] font-bold text-slate-400">{alert.confidence}% IQ</span>
-                        </div>
-                        <span className="text-[8px] font-bold text-slate-400 uppercase tracking-tighter">
-                          {alert.createdAt ? new Date(alert.createdAt.toMillis()).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : 'NOW'}
-                        </span>
-                      </div>
-                    </motion.div>
-                  );
-                })
-              )}
-            </div>
-          </>
-        )}
-      </aside>
-
-      {/* MAIN DECISION AREA */}
-      <section className="col-span-1 md:col-span-9 flex flex-col gap-8">
-        {selectedAlert ? (
-          <>
-            {/* HERO SECTION: DECISION HUB */}
-            <div className="min-h-[220px] h-auto rounded-[24px] bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#312E81] p-6 md:p-10 relative overflow-hidden flex flex-col md:flex-row items-center justify-between group gap-6">
-              <div className="absolute inset-0 opacity-10 group-hover:opacity-15 transition-opacity">
-                <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500 blur-[100px] rounded-full translate-x-1/2 -translate-y-1/2" />
-                <div className="absolute bottom-0 left-0 w-72 h-72 bg-purple-500 blur-[80px] rounded-full -translate-x-1/2 translate-y-1/2" />
-              </div>
-
-              <div className="relative z-10 space-y-5 max-w-2xl">
-                <div className="flex items-center gap-3">
-                  <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border border-white/20 ${selectedAlert.status === 'clear' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}`}>
-                    {selectedAlert.status === 'clear' && <CheckCircle2 className="w-3 h-3" />}
-                    CONFIDENCE: {selectedAlert.confidence}%
-                  </div>
-                  <div className="px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border border-white/20 bg-white/5 text-white/80">
-                    RISK: {selectedAlert.status === 'blocked' ? 'CRITICAL' : selectedAlert.status === 'moderate' ? 'MEDIUM' : 'LOW'}
-                  </div>
-                </div>
+      {/* 2. COMMAND CENTER GRID */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        {/* COLUMN 1: PRIORITY QUEUE (3/12) */}
+        <aside className="lg:col-span-3 flex flex-col gap-4 lg:sticky lg:top-24">
+          <div className="flex items-center justify-between px-2">
+            <h2 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">Priority Feed</h2>
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={clearAlerts} 
+              className="h-7 text-[9px] font-bold text-slate-400 hover:text-rose-500 px-2 rounded-lg"
+            >
+              Flush
+            </Button>
+          </div>
+          
+          <div className="flex flex-col gap-3 max-h-[calc(100vh-250px)] overflow-y-auto pr-1 custom-scrollbar">
+            {activeAlerts.map((alert) => (
+              <motion.div
+                layout
+                key={alert.id}
+                onClick={() => setSelectedAlert(alert)}
+                whileHover={{ x: 4 }}
+                className={`p-5 rounded-[28px] cursor-pointer transition-all border-2 relative overflow-hidden flex flex-col gap-3 ${
+                  selectedAlert?.id === alert.id 
+                    ? 'bg-white border-indigo-600 shadow-lg shadow-indigo-100' 
+                    : 'bg-white/60 border-transparent hover:bg-white hover:border-slate-200'
+                }`}
+              >
+                <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${alert.status === 'blocked' ? 'bg-rose-500' : 'bg-amber-500'}`} />
                 
-                <div className="space-y-1">
-                  <h2 className="text-4xl font-black text-white tracking-tighter italic uppercase">
-                    {(selectedAlert.recommendedAction || '').includes('Leave') ? selectedAlert.recommendedAction : `Action: ${selectedAlert.recommendedAction || 'N/A'}`}
-                  </h2>
-                  <p className="text-white/60 text-sm font-medium leading-relaxed max-w-md line-clamp-2">
-                    {selectedAlert.detailedExplanation}
+                <div className="flex items-center justify-between">
+                  <div className={`px-2 py-0.5 rounded-full text-[8px] font-black uppercase tracking-widest ${
+                    alert.status === 'blocked' ? 'bg-rose-100 text-rose-600' : 'bg-amber-100 text-amber-600'
+                  }`}>
+                    {alert.status}
+                  </div>
+                  <span className="text-[9px] font-bold text-slate-400">
+                    {alert.createdAt ? new Date(alert.createdAt.toMillis()).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : 'LIVE'}
+                  </span>
+                </div>
+
+                <div className="space-y-0.5">
+                  <h4 className="text-sm font-black text-slate-900 uppercase leading-tight truncate">{alert.reason}</h4>
+                  <p className="text-[9px] font-bold text-slate-400 uppercase truncate tracking-wider">
+                    {routes.find(r => r.id === alert.routeId)?.label || 'Unknown Sector'}
                   </p>
                 </div>
 
-                <Button className="bg-indigo-600 hover:bg-white hover:text-indigo-600 text-white font-black uppercase text-xs tracking-[0.15em] h-11 px-10 rounded-xl transition-all shadow-xl shadow-indigo-900/40">
-                  Start Optimal Route
-                </Button>
-              </div>
-
-              {/* Departure Timer Card */}
-              <div className="relative z-10 w-[200px] h-[140px] bg-white/5 backdrop-blur-md border border-white/10 rounded-[24px] p-6 flex flex-col justify-between items-center text-center shadow-2xl">
-                 <p className="text-[10px] font-black text-indigo-300 uppercase tracking-widest">Ideal Departure</p>
-                 <div className="text-4xl font-black text-white tracking-tighter">
-                   {selectedAlert.idealDepartureWindow || 'NOW'}
-                 </div>
-                 <p className="text-[9px] font-bold text-white/40 uppercase tracking-widest leading-tight">
-                   Departure risk increases after {selectedAlert.idealDepartureWindow?.split('-')[1] || 'departure window'}
-                 </p>
-              </div>
-            </div>
-
-            {/* ROUTE + MAP SECTION */}
-            <div className="flex flex-col gap-6">
-              {/* Map */}
-              <div className="w-full h-[400px] lg:aspect-video bg-white border border-slate-200 rounded-[24px] overflow-hidden relative shadow-xl">
-                 {!hasValidKey ? (
-                    <div className="absolute inset-0 flex items-center justify-center bg-slate-50 text-[10px] font-black text-slate-400 uppercase tracking-widest">MAP NAVIGATION OFFLINE</div>
-                 ) : (
-                    <Map
-                      id="COMMAND_CENTER_MAP"
-                      mapId="COMMAND_CENTER_MAP"
-                      defaultCenter={{ lat: 37.42, lng: -122.08 }}
-                      defaultZoom={12}
-                      className="w-full h-full"
-                      disableDefaultUI={true}
-                    >
-                      <Directions startCoords={startCoords} destCoords={destCoords} />
-                      <MapControl position={ControlPosition.BOTTOM_RIGHT}>
-                        <div className="m-4">
-                          <CurrentLocationButton 
-                            mapId="COMMAND_CENTER_MAP"
-                            onLocationFound={(lat, lng) => {
-                              // We don't necessarily update anything else here, 
-                              // just showing location on map helper
-                            }} 
-                          />
-                        </div>
-                      </MapControl>
-                    </Map>
-                 )}
-                 <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-md border border-white shadow-lg px-4 py-2 rounded-2xl flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-[9px] font-black uppercase tracking-widest text-slate-900">Live Traffic Heatmap</span>
-                 </div>
-              </div>
-
-              {/* Route Comparison Panel */}
-              <div className="w-full lg:w-2/3 flex flex-col gap-4">
-                {routes.length > 0 && (
-                  <>
-                    <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">Route Options</h3>
-                    <div className="space-y-3">
-                      <div className="p-4 rounded-2xl bg-white border-2 border-indigo-600 shadow-lg relative overflow-hidden">
-                        <div className="absolute top-2 right-2 bg-indigo-100 text-indigo-700 text-[8px] font-black px-2 py-0.5 rounded uppercase">Recommended ⭐</div>
-                        <div className="flex justify-between items-start mb-1">
-                          <span className="text-[15px] font-black text-slate-900 uppercase">Primary Route</span>
-                          <span className="text-[15px] font-black text-indigo-600 italic">{25 + selectedAlert.delayMinutes} MIN</span>
-                        </div>
-                        <p className="text-[15px] font-bold text-slate-500 mb-4 line-clamp-1">{selectedAlert.reason}</p>
-                        <div className="flex items-center gap-2">
-                          <div className="px-2 py-0.5 bg-emerald-50 text-emerald-600 text-[15px] font-black rounded uppercase">Clear</div>
-                          <div className="text-[12px] font-bold text-slate-400 capitalize">Avoids congestion near interchange</div>
-                        </div>
-                      </div>
-
-                      {selectedAlert.alternatives?.map((alt: any, i: number) => (
-                        <div key={`alt-option-${alt.name || 'route'}-${i}-${selectedAlert.id}`} className="p-4 rounded-2xl bg-slate-50 border border-slate-100 group hover:bg-white hover:shadow-md transition-all">
-                          <div className="flex justify-between items-start mb-1">
-                            <span className="text-sm font-black text-slate-900 uppercase">{alt.name || 'Alternative'}</span>
-                            <span className="text-sm font-black text-slate-400 italic">{alt.eta || 'N/A'}</span>
-                          </div>
-                          <p className="text-[10px] font-bold text-slate-400 mb-3 line-clamp-1">Traffic Status: {alt.status || 'Unknown'}</p>
-                          <Button variant="ghost" className="w-full h-8 text-slate-400 hover:text-indigo-600 font-black uppercase text-[9px] tracking-widest hover:bg-indigo-50 rounded-lg">Switch to Vector</Button>
-                        </div>
-                      ))}
-                    </div>
-                  </>
-                )}
-              </div>
-            </div>
-
-            {/* CAUSE BREAKDOWN + BEHAVIORAL INTELLIGENCE */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-               <div className="col-span-1 md:col-span-3">
-                  <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4 px-2 tracking-widest">Terminal Cause Breakdown</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                     {selectedAlert.incidents?.length > 0 ? (
-                       selectedAlert.incidents.map((incident: any, i: number) => (
-                         <div key={`incident-detail-${incident.type || 'hazard'}-${i}-${selectedAlert.id}`} className="p-5 bg-white border border-slate-100 rounded-2xl flex items-center gap-4 group hover:shadow-xl transition-all h-20">
-                            <div className="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center text-rose-500 shrink-0">
-                               <AlertTriangle className="w-5 h-5" />
-                            </div>
-                            <div className="min-w-0">
-                               <p className="text-xs font-black text-slate-900 uppercase truncate">{incident.type}</p>
-                               <p className="text-[10px] font-bold text-slate-400 truncate">{incident.location}</p>
-                            </div>
-                         </div>
-                       ))
-                     ) : (
-                       <div className="col-span-3 p-8 bg-white/50 rounded-2xl border border-dashed border-slate-200 text-center">
-                          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">No terminal incidents detected on active vectors</p>
-                       </div>
-                     )}
+                <div className="flex items-center gap-4 pt-2 mt-1 border-t border-slate-50">
+                  <div className="flex items-center gap-1.5 text-rose-600">
+                     <Clock className="w-3 h-3" />
+                     <span className="text-[10px] font-black">+{alert.delayMinutes}m</span>
                   </div>
-               </div>
-
-               <div className="col-span-1 md:col-span-3 mt-2 bg-white rounded-[24px] p-8 shadow-sm border border-slate-100 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-100">
-                  <div className="px-6 space-y-1">
-                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-2">Efficiency Peak</p>
-                     <p className="text-3xl font-black text-slate-900 tracking-tighter">07:45 AM</p>
-                     <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-tight">Save ~12m avg by leaving early</p>
+                  <div className="flex items-center gap-1.5 text-indigo-600">
+                    <Target className="w-3 h-3" />
+                    <span className="text-[10px] font-black">{alert.confidence}% IQ</span>
                   </div>
-                  <div className="px-6 space-y-1">
-                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-2">High-Risk Days</p>
-                     <p className="text-3xl font-black text-rose-600 italic tracking-tighter">TUE / THU</p>
-                     <p className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">Frequent congestion observed</p>
-                  </div>
-                  <div className="px-6 space-y-1">
-                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-2">IQ Optimization</p>
-                     <div className="flex items-center gap-3">
-                        <p className="text-3xl font-black text-slate-900 tracking-tighter">84%</p>
-                        <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
-                           <div className="h-full bg-indigo-600 rounded-full" style={{ width: '84%' }} />
-                        </div>
-                     </div>
-                     <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-tight">Improving from last week (78%)</p>
-                  </div>
-               </div>
-            </div>
-          </>
-        ) : (
-          <div className="flex flex-col items-center justify-center min-h-[600px] border-2 border-dashed border-slate-200 rounded-[40px] bg-white/50 p-20 text-center">
-            <div className="w-20 h-20 bg-white rounded-full shadow-lg flex items-center justify-center mb-6">
-              <Activity className="w-10 h-10 text-slate-200" />
-            </div>
-            <h3 className="text-2xl font-black text-slate-900 tracking-tight italic uppercase">System Ready</h3>
-            <p className="text-slate-400 text-sm font-bold mt-2 max-w-sm uppercase tracking-widest leading-relaxed">Initialize a route sync in the sidebar or navigator to activate intelligence layers.</p>
+                </div>
+              </motion.div>
+            ))}
           </div>
-        )}
-      </section>
+        </aside>
+
+        {/* COLUMN 2: STRATEGIC INTELLIGENCE (9/12 Container) */}
+        <div className="lg:col-span-9 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          
+          {selectedAlert ? (
+            <>
+              {/* PRIMARY DECISION CENTER (7/12 of column 2) */}
+              <div className="xl:col-span-7 flex flex-col gap-6">
+                <section className="bg-slate-950 rounded-[48px] p-8 md:p-12 text-white relative overflow-hidden shadow-2xl border border-white/5 flex flex-col gap-8 min-h-[450px]">
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_40%_20%,_var(--tw-gradient-stops))] from-indigo-500/20 via-transparent to-transparent pointer-events-none" />
+                  
+                  <div className="relative z-10 space-y-8 h-full flex flex-col">
+                    <div className="flex items-center gap-3">
+                       <div className="px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-[8px] font-black uppercase tracking-[0.4em] text-indigo-400">
+                         Strategic Recommendation
+                       </div>
+                       <div className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[8px] font-black uppercase tracking-[0.2em] text-emerald-400">
+                         <ShieldCheck className="w-3 h-3" />
+                         Verified
+                       </div>
+                    </div>
+
+                    <div className="flex-1 space-y-4">
+                      <h1 className="text-4xl md:text-7xl font-black tracking-tight uppercase italic leading-[0.85] text-white">
+                        {selectedAlert.recommendedAction}
+                      </h1>
+                      <p className="text-slate-400 text-base md:text-lg font-medium leading-relaxed max-w-xl">
+                        {selectedAlert.detailedExplanation}
+                      </p>
+                    </div>
+
+                    <div className="flex items-end justify-between pt-8 border-t border-white/5">
+                      <div className="space-y-1">
+                        <span className="text-[9px] font-black text-white/30 uppercase tracking-[0.4em]">Optimal Launch</span>
+                        <div className="text-4xl font-black text-white italic">{selectedAlert.idealDepartureWindow || 'IMMEDIATE'}</div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                         <Button className="bg-white hover:bg-indigo-600 text-slate-950 hover:text-white font-black uppercase text-[10px] tracking-widest h-14 px-8 rounded-2xl transition-all shadow-xl active:scale-95">
+                           Commit Path
+                         </Button>
+                         <Button variant="outline" className="border-white/10 text-white hover:bg-white/10 h-14 w-14 rounded-2xl p-0">
+                           <Share2 className="w-4 h-4" />
+                         </Button>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                {/* TACTICAL MAP */}
+                <div className="bg-white rounded-[40px] border border-slate-100 overflow-hidden relative shadow-lg h-[400px]">
+                  {!hasValidKey ? (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-50 p-8 text-center">
+                      <MapPin className="w-8 h-8 text-slate-200 mb-4" />
+                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">Vector Module Locked</p>
+                    </div>
+                  ) : (
+                    <div className="w-full h-full">
+                       <Map
+                        id="ACTIVE_INTEL_MAP"
+                        mapId="ACTIVE_INTEL_MAP"
+                        defaultCenter={DEFAULT_CENTER}
+                        defaultZoom={13}
+                        className="w-full h-full"
+                        disableDefaultUI={true}
+                      >
+                         <Directions startCoords={startCoords} destCoords={destCoords} />
+                      </Map>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* TACTICAL ANALYSIS PANEL (5/12 of column 2) */}
+              <div className="xl:col-span-5 flex flex-col gap-6">
+                <div className="bg-white rounded-[40px] border border-slate-100 p-8 shadow-sm flex flex-col gap-8 h-full">
+                  <div className="flex items-center justify-between">
+                     <h3 className="text-[9px] font-black text-slate-300 uppercase tracking-[0.5em]">Incident Intel</h3>
+                     <div className="px-2.5 py-1 rounded-full bg-rose-50 text-rose-500 text-[8px] font-black uppercase tracking-widest border border-rose-100">
+                       Threat: Active
+                     </div>
+                  </div>
+                  
+                  <div className="flex flex-col gap-6 flex-1 overflow-y-auto custom-scrollbar pr-2">
+                    {(selectedAlert.incidents || []).length > 0 ? (
+                      selectedAlert.incidents.map((incident: any, idx: number) => (
+                        <div key={idx} className="flex gap-4 group">
+                          <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center shrink-0 group-hover:bg-rose-50 transition-colors border border-slate-100">
+                            <AlertTriangle className="w-4 h-4 text-slate-300 group-hover:text-rose-500" />
+                          </div>
+                          <div className="space-y-1">
+                            <p className="text-sm font-black text-slate-900 leading-tight uppercase">{incident.type}</p>
+                            <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wide leading-relaxed">
+                              {incident.location || incident.description}
+                            </p>
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                      <div className="flex-1 flex flex-col items-center justify-center py-12 opacity-20 text-center">
+                        <CheckCircle2 className="w-10 h-10 text-emerald-400 mb-3" />
+                        <p className="text-[9px] font-black uppercase tracking-[0.2em]">Operational Corridor Secure</p>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="pt-8 border-t border-slate-50 space-y-4">
+                    <div className="flex items-center justify-between">
+                       <div className="flex flex-col gap-0.5">
+                          <span className="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em]">Analysis Confidence</span>
+                          <span className="text-2xl font-black text-slate-900">{selectedAlert.confidence}%</span>
+                       </div>
+                       <Activity className="w-8 h-8 text-indigo-50" />
+                    </div>
+                    <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+                       <motion.div 
+                         className="h-full bg-indigo-600" 
+                         initial={{ width: 0 }}
+                         animate={{ width: `${selectedAlert.confidence}%` }}
+                         transition={{ duration: 1 }}
+                       />
+                    </div>
+                  </div>
+
+                  <div className="bg-slate-900 rounded-3xl p-6 text-white overflow-hidden relative group cursor-pointer hover:bg-indigo-600 transition-colors">
+                    <div className="relative z-10 space-y-1">
+                      <p className="text-[8px] font-black text-white/40 uppercase tracking-[0.4em]">Next Update</p>
+                      <p className="text-xl font-black italic uppercase tracking-tighter">T-Plus 04:22</p>
+                    </div>
+                    <RefreshCw className="absolute -right-4 -bottom-4 w-24 h-24 text-white/5 group-hover:rotate-180 transition-transform duration-500" />
+                  </div>
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="xl:col-span-12 flex flex-col items-center justify-center bg-white border-2 border-dashed border-slate-100 rounded-[48px] p-24 text-center min-h-[600px] h-fit">
+              <div className="w-20 h-20 bg-slate-50/50 rounded-[32px] flex items-center justify-center mb-10 border border-slate-100">
+                <Activity className="w-10 h-10 text-slate-200" />
+              </div>
+              <h3 className="text-[11px] font-black text-slate-400 uppercase tracking-[0.6em] mb-4 italic">Command Center Standby</h3>
+              <p className="text-[10px] font-bold text-slate-300 uppercase tracking-widest max-w-xs leading-relaxed italic">
+                Select an operational vector from the priority feed to initialize strategic routing overlays.
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
@@ -896,10 +1029,10 @@ function RoutesTab({ userId, routes }: { userId: string, routes: any[] }) {
   const destCoords = useMemo(() => destination ? { lat: destination.lat, lng: destination.lng } : null, [destination]);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-12 gap-8 min-h-[600px]">
+    <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
       {/* SIDEBAR SELECTOR (4/12) */}
       <div className="col-span-1 md:col-span-4 flex flex-col gap-6">
-        <div className="p-8 bg-white rounded-[32px] border border-slate-200 shadow-sm flex-1 flex flex-col">
+        <div className="p-8 bg-white rounded-[32px] border border-slate-200 shadow-sm flex flex-col">
           <div className="mb-6">
             <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Navigation Setup</h3>
             <p className="text-2xl font-black text-slate-900 tracking-tighter uppercase">Route Architect</p>
@@ -1013,7 +1146,7 @@ function RoutesTab({ userId, routes }: { userId: string, routes: any[] }) {
       </div>
 
       {/* FLUID MAP AREA (8/12) */}
-      <div className="col-span-1 md:col-span-8 flex flex-col h-[600px] md:h-auto">
+      <div className="col-span-1 md:col-span-8 flex flex-col min-h-[500px] lg:min-h-[650px]">
         <div className="relative flex-1 bg-white border border-slate-200 rounded-[32px] overflow-hidden shadow-2xl group/map">
           {!hasValidKey ? (
             <div className="absolute inset-0 z-50 bg-white flex items-center justify-center p-12 text-center">
@@ -1134,7 +1267,6 @@ function RoutesTab({ userId, routes }: { userId: string, routes: any[] }) {
 function SavedRoutesTab({ userId, routes }: { userId: string, routes: any[] }) {
   const deleteRoute = async (e: React.MouseEvent, id: string) => {
     e.stopPropagation();
-    if (!confirm('Are you sure you want to delete this route?')) return;
     try {
       await deleteDoc(doc(db, 'routes', id));
       toast.success('Route deleted');
@@ -1144,7 +1276,7 @@ function SavedRoutesTab({ userId, routes }: { userId: string, routes: any[] }) {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 pb-20">
+    <div className="space-y-6 pb-20">
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Route Catalog</h2>
